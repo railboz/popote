@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Popote</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Le carnet de recettes de la famille, sur ton téléphone Android.">
+<meta property="og:title" content="Popote">
+<meta property="og:description" content="Le carnet de recettes de la famille, sur ton téléphone Android.">
+<meta property="og:image" content="https://railboz.github.io/popote/icone.png">
+<meta name="theme-color" content="#3E5A26">
+<link rel="icon" href="icone.png">
+<style>
+:root{color-scheme:light;--creme:#FBF4E6;--carte:#FFFDF7;--encre:#2E2118;--doux:#66554A;--trait:#E2D2B6;--paprika:#B03A1A;--safran:#FFC94D;--herbe:#3E5A26;--nuit:#2F4A1E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--creme);color:var(--encre);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{margin:0;max-width:62ch}img{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--safran);outline-offset:3px}
+.bande{padding:clamp(48px,7vw,96px) max(5vw,18px)}.large{max-width:1120px;margin:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:0;border-radius:14px;background:var(--paprika);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.bt:hover{background:#97300F}.bt:disabled{opacity:.6;cursor:default}
+.tel{width:min(100%,320px);border:9px solid #201A15;border-radius:42px;overflow:hidden;background:#201A15;box-shadow:0 26px 50px #0005}.tel img{border-radius:32px;width:100%;height:auto}
+
+header{background:linear-gradient(165deg,#6B9040,var(--herbe) 52%,var(--nuit));color:#FFF8EA;overflow:hidden}
+nav{display:flex;align-items:center;gap:22px;padding:18px max(5vw,18px);max-width:calc(1120px + 10vw);margin:auto;font-weight:600}
+nav b{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 22px "Noto Serif",Georgia,serif}nav img{width:38px;height:38px;border-radius:11px}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.tete{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:24px max(5vw,18px) 0;max-width:calc(1120px + 10vw);margin:auto}
+.tete p{font-size:20px;margin:20px 0 28px;max-width:34ch}.tete small{display:block;margin-top:16px;font-size:15px;color:#E6EBD2}
+.tete .bt{background:var(--safran);color:#2E2118}.tete .bt:hover{background:#FFD978}
+.duo{position:relative;height:540px}.duo .tel{position:absolute;top:0;width:290px}.duo .a{left:0;top:74px}.duo .b{right:0;top:10px}
+
+.vue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}.vue .tel{margin:auto}
+.vue p{margin-top:18px}.vue ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}.vue li{padding-left:34px;position:relative}
+.vue li:before{content:"";position:absolute;left:2px;top:7px;width:16px;height:9px;border:solid var(--herbe);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.plus{background:#F1E3C6}.plus dl{margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px}
+.plus div div{border-top:2px solid #CDB88F;padding-top:14px}dt{font:700 20px/1.25 "Noto Serif",Georgia,serif}dd{margin:6px 0 0;color:#54453A}
+
+.inst{background:var(--nuit);color:#FFF8EA}.inst .large{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.inst .carte{background:var(--carte);color:var(--encre);border-radius:22px;padding:clamp(22px,3vw,34px)}
+label{display:block;font-weight:700;margin-bottom:8px}input{width:100%;min-height:54px;padding:12px 16px;border:1px solid #A8916B;border-radius:14px;background:#fff;color:inherit;font:inherit}
+form .bt{width:100%;margin-top:14px}#etat{margin-top:14px;min-height:1.55em;font-weight:600}#etat.non{color:#A32A0C}
+progress{width:100%;height:12px;margin-top:14px;accent-color:var(--herbe)}[hidden]{display:none!important}
+.carte small{display:block;margin-top:10px;color:var(--doux);font-size:15px}
+ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:20px}ol li{counter-increment:n;padding-left:54px;position:relative}ol li:before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--safran);color:#2E2118;font-weight:700;display:grid;place-items:center}
+ol b{display:block}ol span{color:#DDE4C8}
+
+.deb .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:32px}.deb p{margin-top:8px;color:#54453A}
+details{border-top:1px solid var(--trait);padding:4px 0}details:last-child{border-bottom:1px solid var(--trait)}summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:52px}details p{padding:0 0 18px;color:#54453A}.qr{margin-top:28px}
+.q{padding-top:0}footer{background:#241A15;color:#E9DCC6;padding:28px max(5vw,18px);font-size:15px}footer .large{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:820px){.tete,.vue,.inst .large{grid-template-columns:minmax(0,1fr)}.tete{gap:34px}.duo{height:430px;max-width:440px;width:100%;margin:auto}.duo .tel{width:min(62%,270px)}.vue .tel{order:2}.plus dl{grid-template-columns:repeat(2,minmax(0,1fr))}.deb .trois{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:520px){nav{gap:16px}nav a:first-of-type{display:none}.tete p{font-size:18px}.tete .bt{width:100%}.plus dl{grid-template-columns:minmax(0,1fr);gap:20px}.duo{height:380px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Menu"><b><img src="icone.png" alt="">Popote</b><a href="#app">L’app</a><a href="#installer">Installer</a><a href="#questions">Questions</a></nav>
+ <div class="tete">
+  <div><h1>Le carnet de recettes de la famille</h1><p>Garde tes plats préférés, cuisine pas à pas, et laisse le téléphone surveiller la cuisson.</p><a class="bt" href="#installer">Installer Popote</a><small>Pour les téléphones Android. Sans compte et sans publicité.</small></div>
+  <div class="duo"><div class="tel a"><img src="accueil.webp" width="780" height="1600" alt="L’accueil de Popote, avec les recettes en photo"></div><div class="tel b"><img src="recette.webp" width="780" height="1600" alt="La recette des pommes au four, avec ses ingrédients"></div></div>
+ </div>
+</header>
+<main>
+<section class="bande" id="app"><div class="large vue">
+ <div class="tel"><img src="pas-a-pas.webp" width="780" height="1600" loading="lazy" alt="Une étape de recette, avec un minuteur pour les pilons et un pour les pommes de terre"></div>
+ <div><h2>Une étape à la fois, et tout est prêt ensemble</h2><p>Pose le téléphone sur le plan de travail et suis les gestes un par un. Popote peut aussi te les lire à voix haute.</p>
+ <ul><li>Un minuteur par cuisson : le steak d’un côté, les frites de l’autre.</li><li>Popote te prévient quand lancer le deuxième plat pour finir en même temps.</li><li>Les boutons de l’air fryer et du Cookeo sont montrés en images.</li></ul></div>
+</div></section>
+<section class="bande plus"><div class="large"><h2>Tout ce qui tourne autour du repas</h2><dl>
+ <div><dt>Trouver une recette</dt><dd>Écris un plat, touche une recette, ajoute-la à ton carnet.</dd></div>
+ <div><dt>Avec mon frigo</dt><dd>Coche ce que tu as. Popote montre ce que tu peux cuisiner avec.</dd></div>
+ <div><dt>Recette en photo</dt><dd>Photographie une recette sur papier : le texte se remplit tout seul.</dd></div>
+ <div><dt>Menu et courses</dt><dd>Choisis les plats de la semaine, la liste de courses suit.</dd></div>
+ <div><dt>À ta façon</dt><dd>Change les quantités, les temps de cuisson et ajoute tes notes.</dd></div>
+ <div><dt>À partager</dt><dd>Envoie une recette, imprime-la ou garde-la en PDF.</dd></div>
+</dl></div></section>
+<section class="bande inst" id="installer"><div class="large">
+ <div><h2>Installer Popote</h2><ol>
+  <li><b>Ouvre cette page sur ton téléphone</b><span>Avec Chrome, de préférence.</span></li>
+  <li><b>Écris le code de la famille</b><span>Il est dans le message que tu as reçu. Avec le lien complet, il est déjà rempli.</span></li>
+  <li><b>Télécharge, puis ouvre le fichier</b><span>Popote.apk se trouve dans tes téléchargements.</span></li>
+  <li><b>Autorise l’installation</b><span>Le téléphone demande une permission, car l’app ne vient pas du Play Store. Accepte-la pour ton navigateur, puis touche « Installer ».</span></li>
+ </ol></div>
+ <div class="carte"><form id="f"><label for="code">Code de la famille</label><input id="code" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Les mots du message"><button class="bt" id="ok">Télécharger Popote</button></form>
+  <progress id="barre" max="1" value="0" hidden aria-label="Téléchargement"></progress><p id="etat" role="status"></p><a class="bt" id="lien" hidden style="width:100%;margin-top:14px">Enregistrer Popote.apk</a>
+  <small id="infos"></small><noscript><p>Active JavaScript pour télécharger l’app.</p></noscript></div>
+</div></section>
+<section class="bande deb"><div class="large"><h2>Pour bien commencer</h2><div class="trois">
+ <div><h3>Choisis tes appareils</h3><p>Four, air fryer, Cookeo, poêle… L’accueil montre les recettes qui vont avec.</p></div>
+ <div><h3>Autorise les notifications</h3><p>Le minuteur peut alors sonner même quand l’app est fermée.</p></div>
+ <div><h3>Ouvre les recettes reçues</h3><p>Dans Paramètres, touche « Ouvrir un fichier reçu » : les recettes de la famille s’ajoutent d’un coup.</p></div>
+</div></div></section>
+<section class="bande q" id="questions"><div class="large"><h2>Questions</h2><div class="qr">
+ <details><summary>Comment installer une nouvelle version ?</summary><p>Télécharge-la ici et installe-la par-dessus l’ancienne, sans désinstaller. Tes recettes restent.</p></details>
+ <details><summary>L’installation est bloquée sur mon Samsung</summary><p>Dans Paramètres, puis « Sécurité et confidentialité », coupe « Blocage automatique » le temps de l’installation. Remets-le juste après.</p></details>
+ <details><summary>Et sur un iPhone ?</summary><p>Popote ne marche que sur Android. Demande plutôt les recettes en PDF.</p></details>
+ <details><summary>Il faut Internet ?</summary><p>Seulement pour chercher de nouvelles recettes. Ton carnet et les minuteurs marchent sans.</p></details>
+ <details><summary>Où sont mes recettes ?</summary><p>Dans ton téléphone. Avant d’en changer, fais une sauvegarde dans Paramètres, puis ouvre-la sur le nouveau.</p></details>
+</div></div></section>
+</main>
+<footer><div class="large"><span>Popote, une app faite pour la famille.</span><span id="ver"></span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),oct=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const net=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z]+/).filter(Boolean).join("-");
+const dire=(t,non)=>{$("etat").textContent=t;$("etat").className=non?"non":""};let url,info;
+const lireInfo=async()=>info||(info=await fetch("app.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("reseau");return r.json()}));
+lireInfo().then(i=>{$("ver").textContent="Version "+i.version+", "+new Date(i.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});$("infos").textContent=`Version ${i.version}, ${Math.round(i.taille/1e6)} Mo. Android 8 ou plus récent.`}).catch(()=>{});
+const m=location.hash.match(/^#code=(.+)$/);if(m){try{$("code").value=net(decodeURIComponent(m[1]))}catch{}$("f").scrollIntoView({block:"center"})}
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))dire("Popote ne marche pas sur iPhone ni iPad.",1);
+$("f").onsubmit=async e=>{e.preventDefault();$("ok").disabled=true;$("lien").hidden=true;
+ try{if(!window.crypto||!crypto.subtle)throw Error("vieux");dire("Vérification du code…");const i=await lireInfo();
+  const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(net($("code").value)),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:oct(i.sel),iterations:i.tours},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const ouvrir=(iv,d)=>crypto.subtle.decrypt({name:"AES-GCM",iv:oct(iv)},k,d);
+  try{await ouvrir(i.iv0,oct(i.essai))}catch{throw Error("code")}
+  dire("Téléchargement…");$("barre").hidden=false;const r=await fetch(i.fichier);if(!r.ok)throw Error("reseau");
+  const L=[];let n=0;for(const s=r.body.getReader();;){const {done,value}=await s.read();if(done)break;L.push(value);n+=value.length;$("barre").value=Math.min(1,n/i.taille)}
+  const x=await ouvrir(i.iv,await new Blob(L).arrayBuffer());if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([x],{type:"application/vnd.android.package-archive"}));
+  const a=$("lien");a.href=url;a.download="Popote.apk";a.hidden=false;a.click();dire("C’est prêt. Ouvre Popote.apk dans tes téléchargements. S’il n’y est pas, touche le bouton ci-dessous.")
+ }catch(x){dire(x.message=="code"?"Ce n’est pas le bon code. Vérifie chaque mot.":x.message=="vieux"?"Ouvre cette page dans Chrome pour télécharger l’app.":"Le téléchargement s’est arrêté. Vérifie ta connexion et recommence.",1)}
+ $("barre").hidden=true;$("ok").disabled=false};
+}
+</script>
+</body>
+</html>
