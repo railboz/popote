@@ -119,10 +119,11 @@ $("f").onsubmit=async e=>{e.preventDefault();$("ok").disabled=true;$("lien").hid
   const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(net($("code").value)),"PBKDF2",false,["deriveKey"]);
   const k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:oct(i.sel),iterations:i.tours},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
   const ouvrir=(iv,d)=>crypto.subtle.decrypt({name:"AES-GCM",iv:oct(iv)},k,d);
-  try{await ouvrir(i.iv0,oct(i.essai))}catch{throw Error("code")}
-  dire("Téléchargement…");$("barre").hidden=false;const r=await fetch(i.fichier);if(!r.ok)throw Error("reseau");
-  const L=[];let n=0;for(const s=r.body.getReader();;){const {done,value}=await s.read();if(done)break;L.push(value);n+=value.length;$("barre").value=Math.min(1,n/i.taille)}
-  const x=await ouvrir(i.iv,await new Blob(L).arrayBuffer());if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([x],{type:"application/vnd.android.package-archive"}));
+  let e;for(const x of [i,...i.autres||[]])try{await ouvrir(x.iv0,oct(x.essai));e=x;break}catch{}
+  if(!e)throw Error("code");
+  dire("Téléchargement…");$("barre").hidden=false;const r=await fetch(e.fichier);if(!r.ok)throw Error("reseau");
+  const L=[];let n=0;for(const s=r.body.getReader();;){const {done,value}=await s.read();if(done)break;L.push(value);n+=value.length;$("barre").value=Math.min(1,n/e.taille)}
+  const x=await ouvrir(e.iv,await new Blob(L).arrayBuffer());if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([x],{type:"application/vnd.android.package-archive"}));
   const a=$("lien");a.href=url;a.download="Popote.apk";a.hidden=false;a.click();dire("C’est prêt. Ouvre Popote.apk dans tes téléchargements. S’il n’y est pas, touche le bouton ci-dessous.")
  }catch(x){dire(x.message=="code"?"Ce n’est pas le bon code. Vérifie chaque mot.":x.message=="vieux"?"Ouvre cette page dans Chrome pour télécharger l’app.":"Le téléchargement s’est arrêté. Vérifie ta connexion et recommence.",1)}
  $("barre").hidden=true;$("ok").disabled=false};
